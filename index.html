@@ -484,7 +484,7 @@ const D=(date,title,ex,note,opt)=>Object.assign({date,title,ex,note:note||''},op
 const W=(id,title,from,to,note,days,opt)=>Object.assign({id,title,from,to,note,days},opt);
 
 const PROGRAMS={lukas:{name:'Lukáš',
-block:{title:'Blok 2 · síla',from:'2026-11-16',to:'2026-12-13',sub:'4 týdny · SBD 3–5 opakování · top set + back-offy · progrese přes RPE a váhu · závod ~15. 2. 2027',notes:[`SILOVÝ BLOK (start posunut na 16. 11. kvůli nemoci): top set (RPE) týden 1: 7 → 2: 7,5 → 3: 8 → 4: 8,5, back-offy o ~1 RPE níž, pak deload a intenzifikace se SBD dny k únoru. Série se v bloku nemění, roste váha. TOP SET + BACK-OFF jako v PWR (Block 1–1.2): top set nad předpis → back-offy o 5 kg níž. TAH: 1× sumo (těžký, Čt) + 1× conventional (Út). U SUMA JE HORNÍ HRANICE VÁHY STROP i při nižším RPE.`,`Pravidla z bloku 1 (níž) platí dál, kde se nepíše jinak.`,
+block:{title:'Blok 2 · síla',from:'2026-11-16',to:'2026-12-13',sub:'4 týdny · SBD 3–5 opakování · top set + back-offy · progrese přes RPE a váhu · závod ~15. 2. 2027',notes:[`SILOVÝ BLOK (start posunut na 16. 11. kvůli nemoci): top set (RPE) týden 1: 7 → 2: 7,5 → 3: 8 → 4: 8,5, back-offy o ~1 RPE níž, pak deload a intenzifikace se SBD dny k únoru. Série se v bloku nemění, roste váha. TOP SET + BACK-OFF jako v PWR (Block 1–1.2): top set nad předpis → back-offy o 5 kg níž. TAH: Čt sumo (hlavní) + Út tempo sumo ke kolenům (od týdne 9 místo conventional, tvoje volba). U SUMA JE HORNÍ HRANICE VÁHY STROP i při nižším RPE.`,`Pravidla z bloku 1 (níž) platí dál, kde se nepíše jinak.`,
 `Doplňky: dvojitá progrese – když dáš všechny série na horní hranici opakování, příště o krok víc. Od týdne 3 doplňky 2 série. „sel.“ = obě série do selhání (stroje, kladky, belt squat, leg press). „tech. sel.“ = do posledního čistého opakování, bez grindu a dopomoci. Bez selhání: cokoli s osou – řídí RPE. Noc pod 6 h nebo skóre spánku Garmin pod 60 → ten den bez selhání u doplňků. Jedna špatná noc nic nemění, rozhoduje trend + RPE na tyči. HRV status „nízký/nevyvážený“ 3+ dny a k tomu RPE nad předpisem → back-offy −1 série a napiš mi.`,
 `Sumo je hlavní styl natrvalo. Bench: primární ve čtvrtek, soutěžní v úterý, long pause v sobotu.`,
 `LOPATKA (vpravo mezi lopatkou a páteří): bolest do 3/10, která se v sérii nezhoršuje a do druhého dne je zpátky = OK. V sérii nad 3/10 → zbytek benche ten den vynech a zapiš (kolikátá série, 0–10). Záložní varianta: cluster 3+3. Když se 2 týdny nedostane pod 3/10 → fyzioterapeut.`,
@@ -767,7 +767,7 @@ W('w8','Týden 8 · síla 2','2026-11-23','2026-11-29','SILOVÝ BLOK, týden 2 �
   E('Bench','PRIMÁRNÍ bench · soutěžní · top set + back-off',4,'2/3/3/3','7,5 / 7','90 / 82,5','Top 1×2 @7,5, pak 3×3 @7. Top nad 7,5 → back-offy 80.'),
   E('RDL','na jedné noze (druhá na bedně do strany)',2,8,'7,5','34','Začni levou. Zadek z tahu nad 3/10 → vynech.'),
   E('Leg curl','lying',2,10,'sel.','55'),
-  E('Abductor machine','',2,12,'sel.','80','Celý stoh + činky.')]),
+  E('Abductor machine','',2,12,'sel.','80','Celý stoh + činky.')],'VYNECHÁNO – škola, zkoušky',{skip:true}),
  D('2026-11-27','tempo dřep, objemový bench, nohy',[
   E('Squat','SEKUNDÁRNÍ dřep · tempo 2 s dolů (nebo pin)',3,5,'7,5','122,5–125','Strop 125.'),
   E('Cable row','S.A. – před benchem',1,10,'RIR 2','85'),
@@ -778,8 +778,43 @@ W('w8','Týden 8 · síla 2','2026-11-23','2026-11-29','SILOVÝ BLOK, týden 2 �
   E('Dips','',2,'8–10','tech. sel.','10 kg','2×10 → příště 12,5.'),
   E('Rear delts','face pulls vsedě',2,12,'sel.','30'),
   E('Lateral raises','',2,12,'sel.','6','Od tohoto týdne povinně.'),
-  E('Calf raise','VOLITELNÉ – leg press horizontal, jen když je čas',2,12,'sel.','140')]),
- D('2026-11-29','běh + posilování kyčlí',[E('Run','zone 2, 20 min',1,'','','','Konverzační tempo. Kyčle po běhu ~15 min, levá první.')])
+  E('Calf raise','VOLITELNÉ – leg press horizontal, jen když je čas',2,12,'sel.','140')],'VYNECHÁNO – škola, zkoušky',{skip:true}),
+ D('2026-11-29','běh + posilování kyčlí',[E('Run','zone 2, 20 min',1,'','','','Konverzační tempo. Kyčle po běhu ~15 min, levá první.')],'VYNECHÁNO',{skip:true})
+],{done:true}),
+W('w9','Týden 9 · síla 3','2026-11-30','2026-12-06','SILOVÝ BLOK, týden 3 · Po a Út: TOP SET RPE 8 · Čt a Pá: čísla z týdne 8 (minule vypadly) · ZKOUŠKY: když nestíháš, Po a Čt povinné, Út a Pá jen když je čas · spánek pod 6 h nebo vysoký stres → top set zůstává @7,5 (čísla z týdne 8), back-offy −1 série · zadek 0–10 do poznámky u tahu · GARMIN do poznámky dne',[
+ D('2026-11-30','dřep, bench',[
+  E('Squat','PRIMÁRNÍ dřep · soutěžní · top set + back-off',4,4,'8 / 7','150–152,5 / 137,5–140','Top 1×4 @8, pak 3×4 @7. Top nad 8 → back-offy 132,5. Nevolno → konec dřepu, zapiš.'),
+  E('Cable row','S.A. – před benchem',1,10,'RIR 2','70'),
+  E('Bench','SEKUNDÁRNÍ bench · soutěžní · top set + back-off',4,'3/5/5/5','8 / 7','87,5–90 / 75–77,5','Top 1×3 @8, pak 3×5 @7. 77,5 jen když první 75 jde ≤6,5.'),
+  E('Leg curl','seated',2,12,'sel.','50'),
+  E('Skull crushers','na laně (kladka)',2,10,'sel.','15'),
+  E('Bicep curls','machine',2,12,'sel.','25')],'Málo času → škrtej odspodu (biceps, skulls), back-offy dřepu a benche ne.'),
+ D('2026-12-01','long pause bench, tempo sumo, horní polovina',[
+  E('Chest-supported row','stroj / T-bar s oporou hrudi; když není: DB row S.A. s oporou o lavici',2,10,'sel.','65','Před benchem.'),
+  E('Bench','TERCIÁRNÍ bench · long pause 3 s',3,4,'7,5–8','80','Strop 80.'),
+  E('Deadlift','SEKUNDÁRNÍ tah · sumo · tempo ke kolenům',3,3,'6','140','Strop 140. Jdi rovně jako minule. Zadek nad 3/10 nebo se zhoršuje → tah končí.'),
+  E('Pulldown','neutral grip',2,8,'sel.','65'),
+  E('Chest press machine','',2,10,'sel.','60'),
+  E('Core work','weighted plank',2,'60 s','','15 kg')]),
+ D('2026-12-03','sumo, primární bench, zadní řetězec',[
+  E('Deadlift','PRIMÁRNÍ tah · sumo',3,3,'6','145–150','Strop 150, žádný single nad ním. Symetrie postoje před 1. sérií. Zadek po každé sérii 0–10 a která strana: nad 3/10 nebo dvě série po sobě horší → tah končí, bez náhrady.'),
+  E('Cable row','S.A. – před benchem',2,10,'sel.','70'),
+  E('Bench','PRIMÁRNÍ bench · soutěžní · top set + back-off',4,'2/3/3/3','7,5 / 7','90 / 82,5','Top 1×2 @7,5, pak 3×3 @7. Top nad 7,5 → back-offy 80.'),
+  E('RDL','na jedné noze (druhá na bedně do strany)',2,8,'7,5','34','Začni levou. Zadek z tahu nad 3/10 → vynech.'),
+  E('Leg curl','lying',2,10,'sel.','55'),
+  E('Abductor machine','',2,12,'sel.','80','Celý stoh + činky.')]),
+ D('2026-12-04','tempo dřep, objemový bench, nohy',[
+  E('Squat','SEKUNDÁRNÍ dřep · tempo 2 s dolů (nebo pin)',3,5,'7,5','122,5–125','Strop 125.'),
+  E('Cable row','S.A. – před benchem',1,10,'RIR 2','85'),
+  E('Bench','OBJEMOVÝ bench · soutěžní, lehčí',3,6,'7,5','77,5'),
+  E('Belt squat','',2,10,'sel.','155'),
+  E('S.L. leg extension','',2,12,'sel.','30','Levá první.'),
+  E('Adductor machine','',2,12,'sel.','70'),
+  E('Dips','',2,'8–10','tech. sel.','10 kg','2×10 → příště 12,5.'),
+  E('Rear delts','face pulls vsedě',2,12,'sel.','30'),
+  E('Lateral raises','',2,12,'sel.','6'),
+  E('Calf raise','VOLITELNÉ – leg press horizontal, jen když je čas',2,12,'sel.','140')],'Letňany.'),
+ D('2026-12-06','běh + posilování kyčlí',[E('Run','zone 2, 20 min',1,'','','','Konverzační tempo. Kyčle po běhu ~15 min, levá první.')])
 ]),
 ]},
 wife:{name:'Wife',
