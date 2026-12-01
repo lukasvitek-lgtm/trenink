@@ -818,10 +818,10 @@ W('w9','Týden 9 · síla 3','2026-11-30','2026-12-06','SILOVÝ BLOK, týden 3 �
 ]),
 ]},
 wife:{name:'Wife',
-block:{title:'Blok 2 · powerbuilding',from:'2026-11-16',to:'2026-12-13',sub:'4 týdny · stejná struktura jako blok 1 · týden 1 lehčí rozjezd · úterý méně objemu na nohy',notes:[
+block:{title:'Blok 2 · powerbuilding',from:'2026-11-16',to:'2026-12-20',sub:'5 týdnů · stejná struktura jako blok 1 · týden 1 lehčí rozjezd · úterý méně objemu na nohy',notes:[
 `SBD (dřep, bench, tah): váhu hledej každý trénink podle RPE posledního warmupu – číslo v plánu je jen orientační, drž RPE. Každá série celá; když nejde, uber 2,5 kg, sérii nezkracuj.`,
 `ROZCVIČKA SBD: cca 4 rozcvičkové série. Čím blíž k první pracovní sérii, tím menší skoky; u dřepu a tahu poslední skok max 10 kg. Poslední rozcvička podle počtu opakování v pracovní sérii: 3 a méně → single (1 opak.), 4–5 → 2–3 opak., 6 a víc → 4 opak.`,
-`PROGRESE BLOKU 2 (orientačně): SBD týden 7: RPE 7–7,5 → 8: 7,5 → 9: 8 → 10: 8 → pak deload. Když RPE vyjde o 1 výš dvakrát po sobě, uber 2,5 kg; když o 1 níž, přidej 2,5 kg. Doplňky: dvojitá progrese – když dáš všechny série na horní hranici opakování, příště o krok víc.`,
+`PROGRESE BLOKU 2 (orientačně): SBD týden 7: RPE 7–7,5 → 8 a 9: 7,5 → 10: 8 → 11: 8 → pak deload. Když RPE vyjde o 1 výš dvakrát po sobě, uber 2,5 kg; když o 1 níž, přidej 2,5 kg. Doplňky: dvojitá progrese – když dáš všechny série na horní hranici opakování, příště o krok víc.`,
 `TAH: strop RPE 7,5. Tah vždy s vlastním pásem.`,
 `Bolest mezi lopatkami v sérii nad 3/10 → zbytek benche ten den vynech.`]},
 weeks:[
@@ -1091,7 +1091,7 @@ W('w8','Týden 8 · blok 2','2026-11-23','2026-11-29','BLOK 2, týden 2 · SBD R
   E('Leg curl','lying',2,'10','RIR 1','30'),
   E('Chest supported row','s oporou hrudi (šetří bedra po tahu a hip thrustu)',2,'8','RIR 1','40'),
   E('Core work','Pallof press',2,'10/side','','7,5'),
-  E('Roller','hlavně zadek · 5–10 min',1,'','','','')]),
+  E('Roller','hlavně zadek · 5–10 min',1,'','','','')],'VYNECHÁNO – zkoušky',{skip:true}),
  D('2026-11-27','bench',[
   E('Bench','PRIMÁRNÍ bench · soutěžní',4,'3','7,5','dle RPE · ~40','1. série ≤7 → zbytek 42,5; nad 8 → 37,5.'),
   E('Bench','OBJEMOVÝ bench · soutěžní, lehčí',2,'8','7,5','dle RPE · ~32,5'),
@@ -1105,8 +1105,45 @@ W('w8','Týden 8 · blok 2','2026-11-23','2026-11-29','BLOK 2, týden 2 · SBD R
   E('Bicep curls','DB nebo stroj',2,'10','RIR 1','8'),
   E('Shyby','VOLITELNÉ · s gumou nebo negativy (výskok nahoru, 3–5 s dolů)',2,'5','RIR 1','guma / negativy'),
   E('Roller','hlavně zadek · 5–10 min',1,'','','',''),
-  E('Stojka u zdi','VOLITELNÉ · drill · břichem ke zdi, zadek nahoru a dolů · na konci rozcvičky',3,'8–10','','','')]),
+  E('Stojka u zdi','VOLITELNÉ · drill · břichem ke zdi, zadek nahoru a dolů · na konci rozcvičky',3,'8–10','','','')],'VYNECHÁNO – zkoušky',{skip:true}),
  D('2026-11-28','run',[
+  E('Run','zone 2, 20–30 min',1,'','','','')],'VYNECHÁNO',{skip:true})
+],{done:true}),
+W('w9','Týden 9 · blok 2','2026-11-30','2026-12-06','BLOK 2, týden 3 · opakování týdne 8 · SBD RPE 7,5 · doplňky RIR 1 (ne do selhání) · doplňky jen předepsaný počet sérií',[
+ D('2026-12-01','dřep',[
+  E('Stojka u zdi','VOLITELNÉ · drill · břichem ke zdi, zadek nahoru a dolů · na konci rozcvičky',3,'8–10','','',''),
+  E('Squat','PRIMÁRNÍ dřep · soutěžní',4,'5','7,5','dle RPE · ~70','1. série nad 8 → zbytek 67,5.'),
+  E('Bench','SEKUNDÁRNÍ bench · soutěžní',3,'6','7,5','dle RPE · ~35','1. série nad 8 → zbytek 32,5.'),
+  E('Bulgarian split squat','DB nebo Smith · trup lehce v předklonu = víc zadek',2,'8/leg','RIR 2','14'),
+  E('Abductor machine','trup v předklonu = víc zadek',2,'12','RIR 1','70','Nahoře pauza 1 s, dolů pomalu.'),
+  E('Chest supported row','stroj / T-bar; když není: DB row S.A. o lavici',2,'8','RIR 1','40'),
+  E('Pulldown','neutral grip',2,'10','RIR 1','40','Pravé rameno nad 2/10 nebo se v sérii zhoršuje → pulldown vynech.'),
+  E('Core work','plank',2,'45 s','','5 kg'),
+  E('Roller','hlavně zadek · 5–10 min',1,'','','','')]),
+ D('2026-12-02','tah',[
+  E('Deadlift','PRIMÁRNÍ tah · conventional',3,'5','7–7,5','dle RPE · ~77,5','Strop RPE 7,5 – nad → zbytek 72,5. S pásem.'),
+  E('Bench','SEKUNDÁRNÍ bench · pauza 2 s na hrudi',3,'5','7,5','dle RPE · ~35'),
+  E('Hip thrust','stroj (Knížecí) nebo osa/Smith · nahoře pauza 1 s',2,'8','RIR 2','70'),
+  E('Adductor machine','',2,'12','RIR 1','45'),
+  E('Leg curl','lying',2,'10','RIR 1','30'),
+  E('Chest supported row','s oporou hrudi (šetří bedra po tahu a hip thrustu)',2,'8','RIR 1','40'),
+  E('Core work','Pallof press',2,'10/side','','7,5'),
+  E('Roller','hlavně zadek · 5–10 min',1,'','','','')]),
+ D('2026-12-04','bench',[
+  E('Bench','PRIMÁRNÍ bench · soutěžní',4,'3','7,5','dle RPE · ~40','1. série ≤7 → zbytek 42,5; nad 8 → 37,5.'),
+  E('Bench','OBJEMOVÝ bench · soutěžní, lehčí',2,'8','7,5','dle RPE · ~32,5'),
+  E('Belt squat','když není volný: leg press 3×8 RIR 2',3,'8','RIR 2','BS 55 / LP 85'),
+  E('Incline DB press','30°',3,'8–12','RIR 1','10'),
+  E('Pulldown','wide grip',2,'10','RIR 1','40'),
+  E('Cable fly / pec deck','',2,'10','RIR 1','10'),
+  E('Lateral raises','kladka · poutko kolem zápěstí místo rukojeti',2,'10','RIR 1','8'),
+  E('Triceps pushdown','lano nebo tyč',2,'10','RIR 1','12,5'),
+  E('Rear delts / face pull','reverse fly, reverse pec deck nebo face pull',2,'12','RIR 1','FP 25'),
+  E('Bicep curls','DB nebo stroj',2,'10','RIR 1','8'),
+  E('Shyby','VOLITELNÉ · s gumou nebo negativy (výskok nahoru, 3–5 s dolů)',2,'5','RIR 1','guma / negativy'),
+  E('Roller','hlavně zadek · 5–10 min',1,'','','',''),
+  E('Stojka u zdi','VOLITELNÉ · drill · břichem ke zdi, zadek nahoru a dolů · na konci rozcvičky',3,'8–10','','','')]),
+ D('2026-12-05','run',[
   E('Run','zone 2, 20–30 min',1,'','','','')])
 ]),
 ]}
