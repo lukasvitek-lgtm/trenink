@@ -455,6 +455,8 @@ input{-webkit-user-select:text;user-select:text}
 .simple .fbig .ex{--cols:30px 1fr 92px 80px}
 .thumb{width:84px;height:63px;flex:none;border-radius:4px;background:#fbf8f1;box-shadow:inset 0 0 0 1px rgba(17,16,15,.35);padding:0;overflow:hidden}
 .thumb svg,.anwrap svg,.anbig svg{display:block;width:100%;height:100%}
+/* animace se překresluje 30× za s – ťuknutí musí jít na tlačítko, ne na čáru, která mezitím zmizí (jinak iOS klik zahodí) */
+svg.anim,svg.anim *{pointer-events:none}
 .anwrap{display:block;width:100%;position:relative;background:#fbf8f1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(17,16,15,.55);margin:12px 0 0;aspect-ratio:4/3;max-height:260px}
 .anl{position:absolute;right:10px;bottom:8px;font-size:13px;font-weight:700;color:var(--blue)}
 .anbig{background:#fbf8f1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(17,16,15,.55);margin:14px 0 8px;aspect-ratio:4/3}
@@ -1446,7 +1448,7 @@ function meta(c){
   plan:f==='w'?num(planW(e,j)):f==='r'?num(planR(e,j)):rpeInfo(e.p).n,
   get:()=>S(e,j)[f],
   set:v=>{const k=e.id+'#'+j,s=L.sets[k]||{};s[f]=v;if(has(s))L.sets[k]=s;else delete L.sets[k];save();refreshEx(e)}}}
-function npOpen(c){if(NP.cell){NP.cell.classList.remove('on');prCell(NP.cell)}NP.cell=c;NP.fresh=true;NP.buf='';c.classList.add('on');document.body.classList.add('npo');drawNP();reveal(c)}
+function npOpen(c){blurField(c);if(NP.cell){NP.cell.classList.remove('on');prCell(NP.cell)}NP.cell=c;NP.fresh=true;NP.buf='';c.classList.add('on');document.body.classList.add('npo');drawNP();reveal(c)}
 function npClose(){if(NP.cell){NP.cell.classList.remove('on');prCell(NP.cell)}NP.cell=null;$('#np').hidden=true;document.body.classList.remove('npo')}
 function reveal(c){const sc=c.closest('.hsnap>.page,.wsb,#scr,.sh');if(!sc)return;requestAnimationFrame(()=>{const r=c.getBoundingClientRect(),sr=sc.getBoundingClientRect(),npTop=innerHeight-$('#np').offsetHeight;
  if(r.top<sr.top+8||r.bottom>npTop-12)sc.scrollBy({top:r.top-(sr.top+Math.min(160,(npTop-sr.top)*.4)),behavior:'smooth'})})}
@@ -1542,7 +1544,7 @@ function tickRest(){if(!REST)return;const el=$('#rest'),left=Math.ceil((REST.end
 let WL=null;
 async function wake(on){try{if(on&&!WL&&'wakeLock'in navigator){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}
  if(!on&&WL){await WL.release();WL=null}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&L){if(L.active)wake(true);tick()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(typeof vpFix==='function')vpFix();if(L){if(L.active)wake(true);tick()}}});
 
 /* ---------- modální okna ---------- */
 function sheet(html){const s=$('#sheet');s.innerHTML=`<div class="sh" data-scope>${html}</div>`;s.hidden=false}
@@ -1991,7 +1993,16 @@ function machRead(e){if(!e.mf)return'';const v=L.mach[machKey(e)]||[],o=e.mf.map
  return o.length?`<div class="mut sm">${isCardio(e)?'Pás':'Stroj'}: ${esc(o.join(' · '))}</div>`:''}
 
 /* ---------- události ---------- */
-document.addEventListener('click',ev=>{const t=ev.target;
+/* iOS PWA: po zavření systémové klávesnice zůstane stránka (body je position:fixed) posunutá – vykresluje se jinde,
+   než kam míří ťuknutí, a tlačítka „nereagují“, dokud se appka nezavře. Po odchodu z pole proto vrátíme posun na nulu. */
+function vpFix(){const ae=document.activeElement;if(ae&&ae.matches&&ae.matches('input,textarea'))return;
+ if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}
+document.addEventListener('focusout',()=>{setTimeout(vpFix,50);setTimeout(vpFix,350)});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(vpFix,50));
+window.addEventListener('scroll',()=>{if(scrollX||scrollY)setTimeout(vpFix,50)},{passive:true});
+// ťuknutí mimo pole zavře systémovou klávesnici (iOS ji sám nezavře a vlastní klávesnice by se otevřela pod ní)
+function blurField(t){const ae=document.activeElement;if(ae&&ae!==t&&ae.matches&&ae.matches('input,textarea')&&!(t&&t.closest&&t.closest('input,textarea,label')))ae.blur()}
+document.addEventListener('click',ev=>{const t=ev.target;blurField(t);
  const n=t.closest('[data-np]');if(n){npKey(n);return}
  const c=t.closest('.cell');if(c){npOpen(c);return}
  if(!$('#np').hidden&&!t.closest('#np'))npClose();
