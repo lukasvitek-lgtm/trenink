@@ -26,7 +26,9 @@ button:disabled{opacity:.45}
 #scr{position:absolute;left:0;right:0;top:0;bottom:calc(var(--tabh) + var(--sb));overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:var(--st)}
 #scr.fixed{overflow:hidden;display:flex;flex-direction:column;padding-top:0}
 /* rezerva dole, ať banner pauzy (visí nad lištou) nezakryje konec obrazovky – kalkulačka, týden, program, Více, grafy */
-#scr:not(.fixed){padding-bottom:110px}
+/* jako prázdný prvek na konci, ne padding – Safari spodní padding scrollovacího kontejneru do scrollu nepočítá */
+#scr:not(.fixed)::after{content:'';display:block;height:110px}
+.npo #scr:not(.fixed)::after{height:360px}
 #tabs{position:absolute;left:0;right:0;bottom:0;height:calc(var(--tabh) + var(--sb));padding:4px 6px var(--sb);display:flex;background:#fff;z-index:30;box-shadow:0 -1px 0 var(--line)}
 #tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--mut);font-weight:600}
 #tabs .ic{width:54px;height:30px;border-radius:999px;display:grid;place-items:center}
@@ -127,9 +129,11 @@ details.dacc[open]>summary::after{background:linear-gradient(var(--navy),var(--n
 .fbar{position:absolute;left:0;right:0;top:100%;height:36px;padding:0 16px;display:flex;align-items:center;font-size:15px;font-weight:800;letter-spacing:-.2px;border-radius:0 0 14px 14px;box-shadow:0 3px 10px rgba(22,20,18,.2);opacity:0;pointer-events:none}
 .fbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fbar.vis{opacity:1}
-.hsnap>.page{position:relative;flex:0 0 100%;height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:110px}
+.hsnap>.page{position:relative;flex:0 0 100%;height:100%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-bottom:0}
+.hsnap>.page::after{content:'';display:block;height:110px}
+.npo .hsnap>.page::after{height:360px}
 .list{padding-bottom:110px}
-.npo .list,.npo .page,.npo .hsnap>.page,.npo .sh,.npo #scr:not(.fixed){padding-bottom:360px}
+.npo .list,.npo .snap>.page,.npo .sh{padding-bottom:360px}
 .ex{--cols:26px 1fr 74px 58px 58px;background:var(--card);border-radius:24px;padding:18px 14px 14px;margin:20px 10px;box-shadow:0 1px 2px rgba(22,20,18,.05)}
 .fbig .ex{--cols:30px 1fr 82px 66px 66px;margin:16px 0}
 .ex.skip,.page.skip .ex{opacity:.4}
