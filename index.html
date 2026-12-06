@@ -416,6 +416,11 @@ details.dacc[open]>summary::after{background:linear-gradient(var(--bg),var(--bg)
 .ex.fin textarea.nt{background:rgba(241,234,219,.1);color:#f1eadb}
 .ex.fin textarea.nt::placeholder{color:rgba(241,234,219,.6)}
 .ex.fin .exn::after{color:var(--blue);font-weight:800}
+/* strop váhy (zápis nad strop = žluté políčko, viditelné na bílé, červené i černé kartě) + priorita A/B/C */
+.cell.over,.ex .cell.over,.ex.cur .cell.over,.ex.fin .cell.over{background:#ffd23f!important;color:#161412!important;box-shadow:inset 0 0 0 3px #161412!important}
+.capl b{font-weight:800}
+.pri{display:inline-block;vertical-align:middle;margin-left:4px;padding:3px 8px;border-radius:2px;font-size:12px;font-weight:800;line-height:1.2;box-shadow:inset 0 0 0 1.5px currentColor}
+.pri-A{box-shadow:inset 0 0 0 2.5px currentColor}.pri-B{opacity:.8}.pri-C{opacity:.55}
 /* PR fanfára */
 #pr{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(17,16,15,.35);animation:prfade .25s ease-out;overflow:hidden}
 #pr.out{opacity:0;transition:opacity .4s}
@@ -503,7 +508,7 @@ svg.anim,svg.anim *{pointer-events:none}
 <script>
 'use strict';
 window.onerror=(m,s,l,c)=>{const d=document.createElement('div');d.id='err';d.textContent='Chyba: '+m+' ('+l+':'+c+')';document.body.appendChild(d)};
-const APP_VER='1.32';
+const APP_VER='1.33';
 
 /* ---------- RPE tabulka (rpecalculator.com = list RPE v Excelu) ----------
    % z 1RM závisí jen na (opakování + 10 − RPE): PCT[(reps + 10 − rpe − 1) × 2] */
@@ -515,17 +520,19 @@ function e1rm(w,r,p){const q=pct(r,p);return w>0&&q?w/q*100:null}
 const E=(n,v,s,r,p,t,note,h)=>({n,v:v||'',s,r:String(r??''),p:String(p??''),t:String(t??''),note:note||'',h});
 const D=(date,title,ex,note,opt)=>Object.assign({date,title,ex,note:note||''},opt);
 const W=(id,title,from,to,note,days,opt)=>Object.assign({id,title,from,to,note,days},opt);
+// priorita cviku (A povinné / B klíčové / C když je čas) + volitelný strop váhy v kg (zápis nad něj zežloutne)
+const PX=(pri,cap,e)=>Object.assign(e,{pri,cap});
 // zjednodušený profil (máma): kd chk = odškrtnutí, cardio = minuty; ostatní 2 série do selhání; an = animace, mf = pole pro nastavení stroje
 const ME=(n,v,o)=>{const e=E(n,v,o.kd==='chk'||o.kd==='cardio'?1:2,o.r||'',o.kd?'':'sel.','',o.note||'');return Object.assign(e,{kd:o.kd,an:o.an,mf:o.mf})};
 
 const PROGRAMS={lukas:{name:'Lukáš',
-block:{title:'Blok 2 · síla',from:'2026-11-16',to:'2026-12-13',sub:'4 týdny · SBD 3–5 opakování · top set + back-offy · progrese přes RPE a váhu · závod ~15. 2. 2027',notes:[`SILOVÝ BLOK (start posunut na 16. 11. kvůli nemoci): top set (RPE) týden 1: 7 → 2: 7,5 → 3: 8 → 4: 8,5, back-offy o ~1 RPE níž, pak deload a intenzifikace se SBD dny k únoru. Série se v bloku nemění, roste váha. TOP SET + BACK-OFF jako v PWR (Block 1–1.2): top set nad předpis → back-offy o 5 kg níž. TAH: Čt sumo (hlavní) + Út tempo sumo ke kolenům (od týdne 9 místo conventional, tvoje volba). U SUMA JE HORNÍ HRANICE VÁHY STROP i při nižším RPE.`,`Pravidla z bloku 1 (níž) platí dál, kde se nepíše jinak.`,
+block:{title:'Blok 2 · síla',from:'2026-11-16',to:'2026-12-13',sub:'4 týdny · SBD 3–5 opakování · top set + back-offy · progrese přes RPE a váhu · závod ~15. 2. 2027 · −93',notes:[`SILOVÝ BLOK (start posunut na 16. 11. kvůli nemoci): top set (RPE) týden 1: 7 → 2: 7,5 → 3: 8 → 4: 8,5, back-offy o ~1 RPE níž, pak deload a intenzifikace se SBD dny k únoru. Série se v bloku nemění, roste váha. TOP SET + BACK-OFF jako v PWR (Block 1–1.2): top set nad předpis → back-offy o 5 kg níž. TAH: Čt sumo (hlavní) + Út tempo sumo ke kolenům (od týdne 9 místo conventional, tvoje volba). U SUMA JE HORNÍ HRANICE VÁHY STROP i při nižším RPE.`,`Pravidla z bloku 1 (níž) platí dál, kde se nepíše jinak.`,
 `Doplňky: dvojitá progrese – když dáš všechny série na horní hranici opakování, příště o krok víc. Od týdne 3 doplňky 2 série. „sel.“ = obě série do selhání (stroje, kladky, belt squat, leg press). „tech. sel.“ = do posledního čistého opakování, bez grindu a dopomoci. Bez selhání: cokoli s osou – řídí RPE. Noc pod 6 h nebo skóre spánku Garmin pod 60 → ten den bez selhání u doplňků. Jedna špatná noc nic nemění, rozhoduje trend + RPE na tyči. HRV status „nízký/nevyvážený“ 3+ dny a k tomu RPE nad předpisem → back-offy −1 série a napiš mi.`,
 `Sumo je hlavní styl natrvalo. Bench: primární ve čtvrtek, soutěžní v úterý, long pause v sobotu.`,
-`LOPATKA (vpravo mezi lopatkou a páteří): bolest do 3/10, která se v sérii nezhoršuje a do druhého dne je zpátky = OK. V sérii nad 3/10 → zbytek benche ten den vynech a zapiš (kolikátá série, 0–10). Záložní varianta: cluster 3+3. Když se 2 týdny nedostane pod 3/10 → fyzioterapeut.`,
-`LOKTY: stejné pravidlo 3/10. Před každým benchem cable row. Skull crushers na laně. Biceps od týdne 3 do selhání; loket nad 3/10 → zpět na RIR 2.`,
+`PRIORITA (od týdne 10): A = povinné (SBD a varianty), B = klíčové doplňky, C = jen když je čas. Málo času → škrtej od C nahoru, A nikdy. STROP: když má cvik řádek „Strop“, zápis váhy nad něj zežloutne; strop platí i při nízkém RPE.`,
+`LOKTY: bolest do 3/10, která se v sérii nezhoršuje = OK. Skull crushers na laně. Biceps do selhání; loket nad 3/10 → zpět na RIR 2.`,
 `Pondělní dřep: když je mezi pin squatem a pondělkem jen 1 den, strop RPE 7. Grip na sumu: když povolí, zapiš sérii a opakování. Dech: nádech před každým opakováním.`,
-`Jídlo od 26. 10. ~3600 kcal (průměr týdne 3 = 81,9, za 2 týdny jen +0,1 kg → +150). Cíl +0,5–1 kg za měsíc; nad 83 ubereme ~150. Běh: zóna 3 max 1× za 14 dní, jinak zóna 2.`]},
+`VÁHOVKA −93 napevno, NABÍRÁNÍ (od 6. 12.): jídlo +300 kcal proti dnešku, bílkoviny dál ~170 g. Cíl +0,25–0,4 kg za týden (průměr ranní váhy). Za 2 týdny méně než +0,5 kg → +200 kcal; víc než +1 kg → −150. Běh: zóna 3 max 1× za 14 dní, jinak zóna 2.`]},
 weeks:[
 W('w1','Týden 1','2026-10-05','2026-10-11','SBD RPE 7 · lopatku zapisuj do poznámky (0–10) · 3 poctivé série',[
  D('2026-10-05','dřep',[
@@ -851,39 +858,37 @@ W('w9','Týden 9 · síla 3','2026-11-30','2026-12-06','SILOVÝ BLOK, týden 3 �
   E('Calf raise','VOLITELNÉ – leg press horizontal, jen když je čas',2,12,'sel.','140')],'Letňany.'),
  D('2026-12-06','běh + posilování kyčlí',[E('Run','zone 2, 20 min',1,'','','','Konverzační tempo. Kyčle po běhu ~15 min, levá první.')])
 ],{done:true}),
-W('w10','Týden 10 · síla 4','2026-12-07','2026-12-13','SILOVÝ BLOK, týden 4 (poslední) · BENCH: TOP SET RPE 8,5 · DŘEP: top zůstává @8 (bez sleevů / A7 → váha podle RPE) · SUMO: strop 140, spread the floor · LEVÝ ZADEK a TŘÍSLO: nad 3/10 nebo se v sérii zhoršuje → cvik končí, zapiš 0–10 a sérii · GARMIN do poznámky dne',[
+W('w10','Týden 10 · síla 4','2026-12-07','2026-12-13','SILOVÝ BLOK, týden 4 (poslední) · BENCH: TOP SET RPE 8,5 · DŘEP: top zůstává @8 (A7, SBD na výměně → váha podle RPE) · SUMO: strop 140, spread the floor · LEVÝ ZADEK a TŘÍSLO: nad 3/10 nebo se v sérii zhoršuje → cvik končí, zapiš 0–10 a sérii · PRIORITA A/B/C: málo času → škrtej od C · GARMIN do poznámky dne',[
  D('2026-12-07','dřep, bench',[
-  E('Squat','PRIMÁRNÍ dřep · soutěžní · top set + back-off',4,4,'8 / 7','137,5–150 / 125–137,5','Bez sleevů nebo v A7 – drž RPE, ne číslo; do poznámky, v čem jdeš. Top 1×4 @8, back-offy o ~12,5 kg níž @7. Zadek v rozcvičce nad 2/10 nebo v sérii nad 3/10 / zhoršuje se → místo zbytku tempo dřep 3×5 115–120 (v pátek nebolel).'),
-  E('Cable row','S.A. – před benchem',1,10,'RIR 2','65','Knížecí.'),
-  E('Bench','SEKUNDÁRNÍ bench · soutěžní · top set + back-off',4,'3/5/5/5','8,5 / 7','87,5–90 / 75–77,5','Top 1×3 @8,5, pak 3×5 @7. Top nad 8,5 → back-offy 72,5–75.'),
-  E('Leg curl','seated',2,12,'sel.','55'),
-  E('Skull crushers','na laně (kladka) · kabel dírka 19',2,10,'sel.','17,5'),
-  E('Bicep curls','machine',2,12,'sel.','25')],'Knížecí. Málo času → škrtej odspodu (biceps, skulls), back-offy dřepu a benche ne.'),
+  PX('A',0,E('Squat','PRIMÁRNÍ dřep · soutěžní · top set + back-off',4,4,'8 / 7','137,5–150 / 125–137,5','V A7 – drž RPE, ne číslo. Top 1×4 @8, back-offy o ~12,5 kg níž @7. Zadek v rozcvičce nad 2/10 nebo v sérii nad 3/10 / zhoršuje se → místo zbytku tempo dřep 3×5 115–120 (v pátek nebolel).')),
+  PX('A',0,E('Bench','SEKUNDÁRNÍ bench · soutěžní · top set + back-off',4,'3/5/5/5','8,5 / 7','87,5–90 / 75–77,5','Top 1×3 @8,5, pak 3×5 @7. Top nad 8,5 → back-offy 72,5–75.')),
+  PX('B',0,E('Leg curl','seated',2,12,'sel.','55')),
+  PX('C',0,E('Skull crushers','na laně (kladka) · kabel dírka 19',2,10,'sel.','17,5')),
+  PX('C',0,E('Bicep curls','machine',2,12,'sel.','25'))],'Knížecí.'),
  D('2026-12-08','long pause bench, tempo sumo, horní polovina',[
-  E('Chest-supported row','stroj / T-bar s oporou hrudi',2,10,'sel.','65','Knížecí. Před benchem.'),
-  E('Bench','TERCIÁRNÍ bench · long pause 3 s',3,4,'7,5–8','80–82,5','Strop 82,5.'),
-  E('Deadlift','SEKUNDÁRNÍ tah · sumo · tempo ke kolenům',3,3,'6','140','Strop 140. Spread the floor, jdi rovně. Zadek nebo tříslo nad 3/10 / zhoršuje se → tah končí.'),
-  E('Pulldown','neutral grip',2,8,'sel.','65'),
-  E('Chest press machine','',2,10,'sel.','60'),
-  E('Incline situps','s kotoučem',2,10,'tech. sel.','10 kg')],'Knížecí.'),
+  PX('A',82.5,E('Bench','TERCIÁRNÍ bench · long pause 3 s',3,4,'7,5–8','80–82,5')),
+  PX('A',140,E('Deadlift','SEKUNDÁRNÍ tah · sumo · tempo ke kolenům',3,3,'6','140','Spread the floor, jdi rovně. Zadek nebo tříslo nad 3/10 / zhoršuje se → tah končí.')),
+  PX('B',0,E('Chest-supported row','stroj / T-bar s oporou hrudi',2,10,'sel.','65')),
+  PX('B',0,E('Pulldown','neutral grip',2,8,'sel.','65')),
+  PX('C',0,E('Chest press machine','',2,10,'sel.','60')),
+  PX('C',0,E('Incline situps','s kotoučem',2,10,'tech. sel.','10 kg'))],'Knížecí.'),
  D('2026-12-10','sumo, primární bench, zadní řetězec',[
-  E('Deadlift','PRIMÁRNÍ tah · sumo',3,3,'6','130–140','Strop 140 (150 minule 4/10). Spread the floor, symetrie postoje. Zadek a tříslo po každé sérii 0–10: nad 3/10 nebo dvě série po sobě horší → tah končí, bez náhrady.'),
-  E('Cable row','S.A. – před benchem',2,10,'sel.','65','Knížecí.'),
-  E('Bench','PRIMÁRNÍ bench · soutěžní · top set + back-off',4,'2/3/3/3','8,5 / 7,5','92,5 / 82,5–85','Top 1×2 @8,5, pak 3×3 @7,5. 85 jen když první 82,5 jde ≤7. Top nad 8,5 → back-offy 80.'),
-  E('RDL','na jedné noze (druhá na bedně do strany)',2,8,'7,5','36–38','Začni levou. Zadek nad 3/10 → vynech.'),
-  E('Leg curl','lying',2,10,'sel.','55'),
-  E('Abductor machine','',2,12,'sel.','75')],'Knížecí.'),
+  PX('A',140,E('Deadlift','PRIMÁRNÍ tah · sumo',3,3,'6','130–140','Spread the floor, symetrie postoje. Zadek a tříslo po každé sérii 0–10: nad 3/10 nebo dvě série po sobě horší → tah končí, bez náhrady.')),
+  PX('A',0,E('Bench','PRIMÁRNÍ bench · soutěžní · top set + back-off',4,'2/3/3/3','8,5 / 7,5','92,5 / 82,5–85','Top 1×2 @8,5, pak 3×3 @7,5. 85 jen když první 82,5 jde ≤7. Top nad 8,5 → back-offy 80.')),
+  PX('B',0,E('Cable row','S.A.',2,10,'sel.','65')),
+  PX('B',0,E('RDL','na jedné noze (druhá na bedně do strany)',2,8,'7,5','36–38','Začni levou. Zadek nad 3/10 → vynech.')),
+  PX('B',0,E('Leg curl','lying',2,10,'sel.','55')),
+  PX('C',0,E('Abductor machine','',2,12,'sel.','75'))],'Knížecí.'),
  D('2026-12-11','tempo dřep, objemový bench, nohy',[
-  E('Squat','SEKUNDÁRNÍ dřep · tempo 2 s dolů (nebo pin)',3,5,'8','125–130','Strop 130.'),
-  E('Chest-supported row','Letňanský stroj – před benchem',1,10,'RIR 2','85'),
-  E('Bench','OBJEMOVÝ bench · soutěžní, lehčí',3,6,'7,5','80–82,5','82,5 jen když první 80 jde ≤7.'),
-  E('Belt squat','',2,10,'sel.','170'),
-  E('S.L. leg extension','',2,12,'sel.','30','Levá první.'),
-  E('Adductor machine','',2,12,'sel.','70'),
-  E('Dips','',2,'8–10','tech. sel.','12,5 kg'),
-  E('Rear delts','face pulls vsedě',2,12,'sel.','30'),
-  E('Lateral raises','',2,12,'sel.','6'),
-  E('Calf raise','VOLITELNÉ – leg press horizontal, jen když je čas',2,12,'sel.','160')],'Letňany.'),
+  PX('A',130,E('Squat','SEKUNDÁRNÍ dřep · tempo 2 s dolů (nebo pin)',3,5,'8','125–130')),
+  PX('A',0,E('Bench','OBJEMOVÝ bench · soutěžní, lehčí',3,6,'7,5','80–82,5','82,5 jen když první 80 jde ≤7.')),
+  PX('B',0,E('Belt squat','',2,10,'sel.','170')),
+  PX('B',0,E('Dips','',2,'8–10','tech. sel.','12,5 kg')),
+  PX('B',0,E('Lateral raises','',2,12,'sel.','6')),
+  PX('B',0,E('Rear delts','face pulls vsedě',2,12,'sel.','30')),
+  PX('C',0,E('S.L. leg extension','',2,12,'sel.','30','Levá první.')),
+  PX('C',0,E('Adductor machine','',2,12,'sel.','70')),
+  PX('C',0,E('Calf raise','leg press horizontal',2,12,'sel.','160'))],'Letňany.'),
  D('2026-12-13','běh + posilování kyčlí',[E('Run','zone 2, 20 min',1,'','','','Konverzační tempo. Kyčle po běhu ~15 min, levá první.')])
 ]),
 ]},
@@ -1331,7 +1336,8 @@ const planR=(e,i)=>tok(e.r,i);
 const ROLE_RE=/^(PRIMÁRNÍ|SEKUNDÁRNÍ|TERCIÁRNÍ|OBJEMOVÝ)\s*(dřep|bench|tah)?\s*·?\s*/,ROLE_AB={primární:'prim.',sekundární:'sek.',terciární:'terc.',objemový:'obj.'};
 const roleOf=e=>{const m=ROLE_RE.exec(e.v);return m?m[1].toLowerCase():''};
 const vTxt=e=>e.v.replace(ROLE_RE,'');
-const dispName=e=>{const x=L.ex[e.id],r=roleOf(e);return(x&&x.sub?esc(x.sub)+' <span class="mut sm">(místo '+esc(e.n)+')</span>':esc(e.n))+(r?` <span class="role">${r}</span>`:'')};
+const dispName=e=>{const x=L.ex[e.id],r=roleOf(e);return(x&&x.sub?esc(x.sub)+' <span class="mut sm">(místo '+esc(e.n)+')</span>':esc(e.n))+(r?` <span class="role">${r}</span>`:'')+(e.pri?` <span class="pri pri-${e.pri}">${e.pri}</span>`:'')};
+const overCap=(e,w)=>!!(e&&e.cap&&w!=null&&w>e.cap);
 const dispTxt=e=>{const x=L.ex[e.id];return x&&x.sub?x.sub:e.n};
 const dispShort=e=>{const r=roleOf(e);return dispTxt(e)+(r?' ('+ROLE_AB[r]+')':'')};
 function planSummary(e){if(isChk(e))return'';const ri=rpeInfo(e.p);return e.s+' × '+(e.r?e.r.replace('/leg','/nohu'):'—')+(ri.lab?' '+ri.lab:'')+(e.t?' · '+e.t:'')}
@@ -1436,15 +1442,16 @@ function vWs(s){const id=UI.ws||(L.active&&L.active.dayId);
   ps.forEach(p=>p.addEventListener('scroll',upd,{passive:true}))}}
 function endPage(d,live,foc){const inner=live?`<button class="btn" data-act="finish">Ukončit trénink</button><button class="btn sec" data-act="cancelask" style="margin-top:8px">Zrušit trénink</button>`:`<button class="btn" data-act="doneedit">Hotovo</button>`;
  return foc?`<section class="page"><div class="hero c-y" style="margin-top:8px"><div class="ht">To je všechno</div><div class="mut sm" style="margin-bottom:14px">Ukonči trénink a vyplň krátký check-in.</div>${inner.replace('class="btn"','class="btn dk"').replace('btn sec','btn w')}</div></section>`:`<div style="margin:16px 12px 30px">${inner}</div>`}
-function cell(k,f,v,ph,off){return`<button class="cell${off?' off':''}" data-k="${k}" data-f="${f}" data-ph="${esc(ph!=null?fmt(ph):'')}">${v!=null?(f==='w'&&v===0?'BW':fmt(v)):''}</button>`}
+function cell(k,f,v,ph,off,over){return`<button class="cell${off?' off':''}${over?' over':''}" data-k="${k}" data-f="${f}" data-ph="${esc(ph!=null?fmt(ph):'')}">${v!=null?(f==='w'&&v===0?'BW':fmt(v)):''}</button>`}
 function setRow(e,i){if(isChk(e)){const d=S(e,0).r!=null;return`<div class="chkrow" id="s-${e.id}#0"><button class="chkb${d?' on':''}" data-act="chk" data-e="${e.id}">${d?ic('check',20)+' Hotovo':'Klepni, až budeš hotová'}</button></div>`}
  const s=S(e,i),k=e.id+'#'+i,ri=rpeInfo(e.p),c=isCardio(e),pw=planW(e,i),pr=planR(e,i),off=!!(L.ex[e.id]&&L.ex[e.id].skip);
  return`<div class="set${isDone(e,s)?' done':''}" id="s-${k}"><div class="si">${i+1}</div><div class="plan"><b>${esc(pr?pr.replace('/leg','/n'):'–')}${pr&&!c&&!/s$/.test(pr)?'×':''}</b> ${esc(ri.lab)}<small>${pw?'~'+esc(pw):''}</small></div>
- ${c?'<span></span>':cell(k,'w',s.w,num(pw),off)}${cell(k,'r',s.r,num(pr),off)}${noRpe(e)?(SIMPLE()?'':'<span></span>'):cell(k,'p',s.p,ri.n,off)}</div>`}
+ ${c?'<span></span>':cell(k,'w',s.w,num(pw),off,overCap(e,s.w))}${cell(k,'r',s.r,num(pr),off)}${noRpe(e)?(SIMPLE()?'':'<span></span>'):cell(k,'p',s.p,ri.n,off)}</div>`}
 const setHead=e=>isChk(e)?'':`<div class="seth"><span></span><span>Plán</span><span>${isCardio(e)?'':'kg'}</span><span>${unitOf(e)}</span>${noRpe(e)&&SIMPLE()?'':`<span>${noRpe(e)?'':'RPE'}</span>`}</div>`;
 function exMeta(e){const o=[],p=isChk(e)?null:prevOf(e);
  if(SIMPLE()&&!isChk(e)&&!isCardio(e)){let ref=0;[e,p].forEach(x=>{if(x&&!ref)for(let i=0;i<setsN(x);i++){const w=S(x,i).w;if(w>ref)ref=w}});
   o.push(`<div>Rozcvička: <b>1× ${ref?'~'+fmt(Math.max(L.settings.inc,rInc(ref/2)))+' kg':'lehce'}</b> <span class="sm">(asi polovina pracovní váhy)</span></div>`)}
+ if(e.cap)o.push(`<div class="capl">Strop <b>${fmt(e.cap)} kg</b> <span class="sm">– platí i při nízkém RPE</span></div>`);
  if(p){const ss=[];for(let i=0;i<setsN(p);i++){const s=S(p,i);if(has(s))ss.push(setStr(p,s))}o.push(`<div>Minule <span class="sm">(${dlab(p.day.date)})</span>: <b>${esc(ss.join(' · '))}</b></div>`)}
  if(isSBD(e)){const b=bestE(e);if(b)o.push(`<div class="e1">Dnes e1RM <b>${fmt(rInc(b.v))} kg</b> <span class="mut">z ${esc(setStr(e,b.s))}</span></div>`)}
  return o.join('')}
@@ -1507,6 +1514,7 @@ function drawNP(){const m=meta(NP.cell),cur=m.get(),np=$('#np');
  <div class="np-d">${show?esc(show):'<span class="mut">—</span>'}<small>${esc(m.unit||'')}</small></div>${keys}`;np.hidden=false}
 function npCommit(v){const m=meta(NP.cell);m.set(v);const c=NP.cell;
  if(c.isConnected)c.textContent=v!=null?(c.dataset.f==='w'&&v===0?'BW':fmt(v)):'';
+ if(!c.dataset.free&&c.dataset.k&&c.dataset.f==='w'){const e=EX[c.dataset.k.split('#')[0]],ov=overCap(e,v);c.classList.toggle('over',ov);if(ov)toast('Nad strop '+fmt(e.cap)+' kg – strop platí i při nízkém RPE')}
  if(m.after)m.after();prCell(c)}
 
 /* ---------- PR fanfára ----------
