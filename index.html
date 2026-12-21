@@ -1620,7 +1620,7 @@ function drawNP(){const m=meta(NP.cell),cur=m.get(),np=$('#np');
  <div class="np-d">${show?esc(show):'<span class="mut">—</span>'}<small>${esc(m.unit||'')}</small></div>${keys}`;np.hidden=false}
 function npCommit(v){const m=meta(NP.cell);m.set(v);const c=NP.cell;
  if(c.isConnected)c.textContent=v!=null?(c.dataset.f==='w'&&v===0?'BW':fmt(v)):'';
- if(!c.dataset.free&&c.dataset.k&&c.dataset.f==='w'){const e=EX[c.dataset.k.split('#')[0]],ov=overCap(e,v);c.classList.toggle('over',ov);if(ov)toast('Nad strop '+fmt(e.cap)+' kg – strop platí i při nízkém RPE')}
+ if(!c.dataset.free&&c.dataset.k&&c.dataset.f==='w'){const e=EX[c.dataset.k.split('#')[0]],ov=overCap(e,v);c.classList.toggle('over',ov);if(ov)toast('Nad strop '+fmt(e.cap)+' kg – jen když nic nebolí')}
  if(m.after)m.after();prCell(c)}
 
 /* ---------- PR fanfára ----------
