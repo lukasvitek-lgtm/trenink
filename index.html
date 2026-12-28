@@ -526,8 +526,8 @@ const PX=(pri,cap,e)=>Object.assign(e,{pri,cap});
 const ME=(n,v,o)=>{const e=E(n,v,o.kd==='chk'||o.kd==='cardio'?1:2,o.r||'',o.kd?'':'sel.','',o.note||'');return Object.assign(e,{kd:o.kd,an:o.an,mf:o.mf})};
 
 const PROGRAMS={lukas:{name:'Lukáš',
-block:{title:'Blok 3 · intenzifikace',from:'2026-12-28',to:'2027-01-31',sub:'5 týdnů (poslední lehčí) · těžké singly + back-offy po 3 · 2 SBD dny · pak peak na závod ~15. 2. 2027 · −93',notes:[`INTENZIFIKACE: 1. série hlavního dřepu, benche a suma = singl, zbytek = back-offy. RPE singlu po týdnech: 7 → 7,5 → 8 → 8,5 → lehčí týden (@7, zhruba polovina sérií). Sumo má singl o 0,5–1 RPE níž. Singl není maximálka. Když vyjde nad předpisem, back-offy o 5 kg níž.`,
-`KALENDÁŘ: týden 13 (28. 12.) singl @7 · týden 14 (4. 1.) @7,5, fyzio 4. 1., první SBD den lehce, 10. 1. rozhodnutí sumo/conventional pro únor · týden 15 (11. 1.) @8 · týden 16 (18. 1.) @8,5 + druhý SBD den · týden 17 (25. 1.) lehčí · od 1. 2. peak a taper. Čísla dalších týdnů píšeme vždy podle toho, co reálně odjedeš.`,
+block:{title:'Blok 3 · intenzifikace',from:'2026-12-28',to:'2027-01-31',sub:'5 týdnů (poslední lehčí) · těžké singly + back-offy po 3 · 2 SBD dny · pak peak na závod v únoru 2027 (termín nevyhlášen) · −93',notes:[`INTENZIFIKACE: 1. série hlavního dřepu, benche a suma = singl, zbytek = back-offy. RPE singlu po týdnech: 7 → 7,5 → 8 → 8,5 → lehčí týden (@7, zhruba polovina sérií). Sumo má singl o 0,5–1 RPE níž. Singl není maximálka. Když vyjde nad předpisem, back-offy o 5 kg níž.`,
+`KALENDÁŘ: týden 13 (28. 12.) singl @7 · týden 14 (4. 1.) @7,5, fyzio 4. 1., první SBD den lehce, 10. 1. rozhodnutí sumo/conventional pro únor · týden 15 (11. 1.) @8 · týden 16 (18. 1.) @8,5 + druhý SBD den · týden 17 (25. 1.) lehčí · od 1. 2. peak a taper (posune se podle termínu závodu). Čísla dalších týdnů píšeme vždy podle toho, co reálně odjedeš.`,
 `SBD DEN = dřep, bench a tah v závodním pořadí v jednom tréninku. Nahrazuje jiný den, nepřidává se navíc.`,
 `DOPLŇKY: 2 série, RIR 1 (ne do selhání). Všechny série na horní hranici opakování → příště o krok víc. Noc pod 6 h → singl vynech, zůstávají back-offy.`,
 `PRIORITA: A = povinné (SBD a varianty), B = klíčové doplňky, C = jen když je čas. Málo času → škrtej od C nahoru. STROP: při bolesti platí natvrdo; bez bolesti a při RPE v plánu smíš lehce výš podle sebe.`,
@@ -957,16 +957,16 @@ W('w12','Týden 12 · návrat','2026-12-21','2026-12-27','LEHKÝ TÝDEN po nachl
   PX('C',0,E('Skull crushers','na laně (kladka) · kabel dírka 19',2,10,'RIR 2','15')),
   PX('C',0,E('Bicep curls','machine',2,12,'RIR 2','22,5'))],'VYNECHÁNO – čas · nedohání se',{skip:true})
 ],{done:true}),
-W('w13','Týden 13 · intenzifikace 1','2026-12-28','2027-01-03','INTENZIFIKACE, týden 1 · 1. série = SINGL @7 (sumo @6–6,5), zbytek back-offy · doplňky RIR 1 · PRAVÁ LOPATKA, LEVÝ ZADEK, TŘÍSLO: nad 3/10 nebo se v sérii zhoršuje → cvik končí, zapiš 0–10 · Čt a So můžeš posunout podle otevírací doby, mezi sumem a tempo dřepem nech aspoň den volna · stihneš jen 3 dny → třetí je sumo a primární bench',[
+W('w13','Týden 13 · intenzifikace 1','2026-12-28','2027-01-03','INTENZIFIKACE, týden 1 · 1. série = SINGL @7 (sumo @6–6,5), zbytek back-offy · doplňky RIR 1 · LEVÝ ZADEK, TŘÍSLO: nad 3/10 nebo se v sérii zhoršuje → cvik končí, zapiš 0–10 · Čt a So můžeš posunout podle otevírací doby, mezi sumem a tempo dřepem nech aspoň den volna · stihneš jen 3 dny → třetí je sumo a primární bench',[
  D('2026-12-28','dřep, bench, pulldown',[
-  PX('A',0,E('Squat','PRIMÁRNÍ dřep · soutěžní · singl + back-off',4,'1/3/3/3','7','150–160 / 140–147,5','1. série = singl @7, 2.–4. série = 3 opakování @7. V SBD sleevech začni na spodní hranici a drž RPE. Kolena ven.')),
-  PX('A',0,E('Bench','SEKUNDÁRNÍ bench · soutěžní',4,4,'7','80–82,5','Lopatka v rozcvičce nad 2/10 → 3 série na 75. V sérii nad 3/10 → bench končí.')),
+  PX('A',0,E('Squat','PRIMÁRNÍ dřep · soutěžní · singl + back-off',4,'1/3/3/3','7','150–160 / 140–147,5','1. série = singl @7, 2.–4. série = 3 opakování @7. Drž RPE, ne číslo. Kolena ven.')),
+  PX('A',0,E('Bench','SEKUNDÁRNÍ bench · soutěžní',4,4,'7','80–82,5')),
   PX('B',0,E('Pulldown','neutral grip',2,8,'RIR 1','55')),
   PX('B',0,E('Leg curl','seated (když není: lying)',2,12,'RIR 1','47,5 (lying 40)')),
   PX('C',0,E('Skull crushers','na laně (kladka) · kabel dírka 19',2,10,'RIR 1','17,5')),
   PX('C',0,E('Bicep curls','machine',2,12,'RIR 1','22,5'))],'Letňany.'),
  D('2026-12-29','long pause bench, tempo sumo, záda',[
-  PX('A',82.5,E('Bench','TERCIÁRNÍ bench · long pause 3 s',3,3,'7','77,5–80','Osa v pauze v klidu. Lopatka po pondělku horší než ráno předtím → 70–72,5.')),
+  PX('A',82.5,E('Bench','TERCIÁRNÍ bench · long pause 3 s',3,3,'7','77,5–80','Osa v pauze v klidu.')),
   PX('A',140,E('Deadlift','SEKUNDÁRNÍ tah · sumo · tempo ke kolenům',2,3,'5–6','130–140','Zadek nebo tříslo ráno nad 2/10 → vynech. Spread the floor, leg drive.')),
   PX('B',0,E('Chest-supported row','stroj / T-bar s oporou hrudi',2,10,'RIR 1','80–85')),
   PX('B',0,E('Rear delts','face pulls vsedě',2,12,'RIR 1','30')),
