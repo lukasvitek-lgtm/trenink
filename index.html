@@ -508,7 +508,7 @@ svg.anim,svg.anim *{pointer-events:none}
 <script>
 'use strict';
 window.onerror=(m,s,l,c)=>{const d=document.createElement('div');d.id='err';d.textContent='Chyba: '+m+' ('+l+':'+c+')';document.body.appendChild(d)};
-const APP_VER='1.34';
+const APP_VER='1.35';
 
 /* ---------- RPE tabulka (rpecalculator.com = list RPE v Excelu) ----------
    % z 1RM závisí jen na (opakování + 10 − RPE): PCT[(reps + 10 − rpe − 1) × 2] */
@@ -1447,10 +1447,10 @@ W('w13','Týden 13 · blok 3','2026-12-28','2027-01-03','BLOK 3, týden 2 · zp�
 mama:{name:'Máma',simple:true,
 block:{title:'Blok 1 · základ',from:'2026-11-30',to:'2027-01-17',sub:'2 dny týdně · Lower a Upper · na maximum, jen týden 4 po nemoci lehčeji',notes:[
 `Každý cvik: nejdřív 1 rozcvičková série zhruba na polovinu pracovní váhy (lehce, asi 10 opakování). Pak 2 pracovní série do selhání – poslední opakování, které ještě uděláš čistě.`,
-`Přidávání: když v obou sériích dáš horní hranici opakování, příště přidej nejmenší krok váhy. Jinak váhu nech a zkus dát víc opakování.`,
+`Přidávání: když v obou sériích dáš horní hranici opakování, příště přidej nejmenší krok váhy. Jinak váhu nech a zkus dát víc opakování. Když s novou váhou nedáš ani spodní hranici, vrať se o krok zpět.`,
 `Nastavení strojů zapiš u cviku do políček – aplikace si je pamatuje na příště.`,
 `Pauza mezi sériemi asi 2 minuty.`,
-`Ostrá bolest v kloubu (ne únava svalu) → cvik ten den vynech a napiš to do poznámky.`]},
+`Kloub bolí víc než obvykle → uber váhu. Ostrá bolest (ne únava svalu) → cvik ten den vynech. Obojí napiš do poznámky.`]},
 weeks:(()=>{
  // o: t = orientační váhy „1. série/2. série“ po cvicích, r = opakování po cvicích, p = 'sel.' nebo 'RIR 2' (u mámy se ukáže „rezerva 2“), min = pás
  // pořadí a názvy cviků neměnit – na nich visí zápisy v telefonu
@@ -1469,6 +1469,8 @@ weeks:(()=>{
   ME('Face pulls','kladka · lano k obličeji',{r:r[3]||'12–15',t:t[3],p,an:'facepull',mf:['Výška kladky']}),
   ME('Shoulder press','stroj · tlaky nad hlavu',{r:r[4]||'10–15',t:t[4],p,an:'shoulder',mf:['Sedák']}),
   ME('Pás','chůze · potom rollování',{kd:'cardio',r:o.min||'20–30',an:'walk',mf:['Rychlost km/h','Sklon %']})],note,opt)};
+ // od týdne 4 (Lukáš 29. 12.): hlavní cviky 8–10, abduktory, adduktory a face pulls 10–12
+ const RL=['8–10','8–10','10–12','10–12'],RU=['8–10','8–10','8–10','10–12','8–10'];
  return[
  W('w1','Týden 1','2026-11-30','2026-12-06','První týden s aplikací: u každého cviku najdi váhu, se kterou dáš 10–15 opakování do selhání, a zapiš ji.',[low('2026-12-01'),up('2026-12-04')]),
  W('w2','Týden 2','2026-12-07','2026-12-13','',[low('2026-12-08'),up('2026-12-11')]),
@@ -1476,14 +1478,14 @@ weeks:(()=>{
   low('2026-12-15',null,'VYNECHÁNO – nemoc · nedohání se',{skip:true}),
   up('2026-12-18',null,'VYNECHÁNO – nemoc · nedohání se',{skip:true})]),
  W('w4','Týden 4 · návrat','2026-12-28','2027-01-03','Ne do selhání! Rezerva 2 = skonči, když bys dala ještě 2 opakování. Váhu nepřidávej, ani když to jde lehce.',[
-  low('2026-12-29',{p:'RIR 2',min:'20',t:['60/70','25/25','50/60','35/35'],r:['10–12','10–12','12','10–12']},'Po nemoci lehčeji: v každé sérii nech 2 opakování v rezervě. Točí se hlava nebo se moc zadýcháváš → skonči dřív.'),
-  up('2026-12-30',{p:'RIR 2',min:'20',t:['20/20','45/45','30/30','15/15','10/10'],r:['10–12','10','10–12','12','8']},'Po nemoci lehčeji: v každé sérii nech 2 opakování v rezervě. Váhy jsou schválně menší než minule.')]),
- W('w5','Týden 5','2027-01-04','2027-01-10','Zase naplno, do selhání. Drž se vah v plánu, „Minule“ je z lehčího týdne.',[
-  low('2027-01-05',{t:['70/75','25/25','60/60','35/35']}),
-  up('2027-01-08',{t:['25/20','50/50','35/35','17,5/17,5','10/10']})]),
+  low('2026-12-29',{p:'RIR 2',min:'20',t:['70/70','25/25','60/60','35/35'],r:RL},'Po nemoci lehčeji: v každé sérii nech aspoň 2 opakování v rezervě. Točí se hlava nebo se moc zadýcháváš → skonči dřív.'),
+  up('2026-12-30',{p:'RIR 2',min:'20',t:['25/20','45/45','35/30','17,5/15','10/10'],r:RU},'Po nemoci lehčeji: v každé sérii nech aspoň 2 opakování v rezervě.')]),
+ W('w5','Týden 5','2027-01-04','2027-01-10','Zase naplno, do selhání. Nově méně opakování s vyšší váhou. Drž se vah v plánu.',[
+  low('2027-01-05',{t:['75/80','30/25','65/65','40/35'],r:RL}),
+  up('2027-01-08',{t:['25/25','50/50','40/35','20/17,5','10/10'],r:RU})]),
  W('w6','Týden 6','2027-01-11','2027-01-17','Do selhání. Váhu vyber podle „Minule“, návod je u každého dne.',[
-  low('2027-01-12',null,'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.'),
-  up('2027-01-15',null,'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.')])]})()}
+  low('2027-01-12',{r:RL},'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.'),
+  up('2027-01-15',{r:RU},'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.')])]})()}
 };
 
 /* ---------- utility ---------- */
