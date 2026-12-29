@@ -508,7 +508,7 @@ svg.anim,svg.anim *{pointer-events:none}
 <script>
 'use strict';
 window.onerror=(m,s,l,c)=>{const d=document.createElement('div');d.id='err';d.textContent='Chyba: '+m+' ('+l+':'+c+')';document.body.appendChild(d)};
-const APP_VER='1.33';
+const APP_VER='1.34';
 
 /* ---------- RPE tabulka (rpecalculator.com = list RPE v Excelu) ----------
    % z 1RM závisí jen na (opakování + 10 − RPE): PCT[(reps + 10 − rpe − 1) × 2] */
@@ -523,7 +523,7 @@ const W=(id,title,from,to,note,days,opt)=>Object.assign({id,title,from,to,note,d
 // priorita cviku (A povinné / B klíčové / C když je čas) + volitelný strop váhy v kg (zápis nad něj zežloutne)
 const PX=(pri,cap,e)=>Object.assign(e,{pri,cap});
 // zjednodušený profil (máma): kd chk = odškrtnutí, cardio = minuty; ostatní 2 série do selhání; an = animace, mf = pole pro nastavení stroje
-const ME=(n,v,o)=>{const e=E(n,v,o.kd==='chk'||o.kd==='cardio'?1:2,o.r||'',o.kd?'':'sel.','',o.note||'');return Object.assign(e,{kd:o.kd,an:o.an,mf:o.mf})};
+const ME=(n,v,o)=>{const e=E(n,v,o.kd==='chk'||o.kd==='cardio'?1:2,o.r||'',o.kd?'':(o.p||'sel.'),o.t||'',o.note||'');return Object.assign(e,{kd:o.kd,an:o.an,mf:o.mf})};
 
 const PROGRAMS={lukas:{name:'Lukáš',
 block:{title:'Blok 3 · intenzifikace',from:'2026-12-28',to:'2027-01-31',sub:'5 týdnů (poslední lehčí) · těžké singly + back-offy po 3 · 2 SBD dny · pak peak na závod v únoru 2027 (termín nevyhlášen) · −93',notes:[`INTENZIFIKACE: 1. série hlavního dřepu, benche a suma = singl, zbytek = back-offy. RPE singlu po týdnech: 7 → 7,5 → 8 → 8,5 → lehčí týden (@7, zhruba polovina sérií). Sumo má singl o 0,5–1 RPE níž. Singl není maximálka. Když vyjde nad předpisem, back-offy o 5 kg níž.`,
@@ -1445,29 +1445,45 @@ W('w13','Týden 13 · blok 3','2026-12-28','2027-01-03','BLOK 3, týden 2 · zp�
 ]),
 ]},
 mama:{name:'Máma',simple:true,
-block:{title:'Blok 1 · základ',from:'2026-11-30',to:'2026-12-20',sub:'2 dny týdně · Lower a Upper · každý týden na maximum',notes:[
+block:{title:'Blok 1 · základ',from:'2026-11-30',to:'2027-01-17',sub:'2 dny týdně · Lower a Upper · na maximum, jen týden 4 po nemoci lehčeji',notes:[
 `Každý cvik: nejdřív 1 rozcvičková série zhruba na polovinu pracovní váhy (lehce, asi 10 opakování). Pak 2 pracovní série do selhání – poslední opakování, které ještě uděláš čistě.`,
 `Přidávání: když v obou sériích dáš horní hranici opakování, příště přidej nejmenší krok váhy. Jinak váhu nech a zkus dát víc opakování.`,
 `Nastavení strojů zapiš u cviku do políček – aplikace si je pamatuje na příště.`,
 `Pauza mezi sériemi asi 2 minuty.`,
 `Ostrá bolest v kloubu (ne únava svalu) → cvik ten den vynech a napiš to do poznámky.`]},
-weeks:[1,2,3].map(n=>{const d0=new Date(2026,10,30+(n-1)*7),f=k=>{const x=new Date(d0);x.setDate(x.getDate()+k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
- return W('w'+n,'Týden '+n,f(0),f(6),n===1?'První týden s aplikací: u každého cviku najdi váhu, se kterou dáš 10–15 opakování do selhání, a zapiš ji.':'',[
- D(f(1),'Lower · nohy',[
+weeks:(()=>{
+ // o: t = orientační váhy „1. série/2. série“ po cvicích, r = opakování po cvicích, p = 'sel.' nebo 'RIR 2' (u mámy se ukáže „rezerva 2“), min = pás
+ // pořadí a názvy cviků neměnit – na nich visí zápisy v telefonu
+ const low=(dt,o,note,opt)=>{o=o||{};const t=o.t||[],r=o.r||[],p=o.p;return D(dt,'Lower · nohy',[
   ME('Rozcvička','2 min schody · rollování · mobilita kyčlí',{kd:'chk'}),
-  ME('Vodorovný leg press','',{r:'10–15',an:'legpress',mf:['Opěradlo','Saně / start']}),
-  ME('Zákopy vleže','leg curl',{r:'10–15',an:'legcurl',mf:['Váleček','Start']}),
-  ME('Roznožování','abduktory · stroj',{r:'12–15',an:'abd',mf:['Start (šíře)']}),
-  ME('Snožování','adduktory · stroj',{r:'12–15',an:'add',mf:['Start (šíře)']}),
-  ME('Pás','chůze · potom rollování',{kd:'cardio',r:'20–30',an:'walk',mf:['Rychlost km/h','Sklon %']})]),
- D(f(4),'Upper · vršek',[
+  ME('Vodorovný leg press','',{r:r[0]||'10–15',t:t[0],p,an:'legpress',mf:['Opěradlo','Saně / start']}),
+  ME('Zákopy vleže','leg curl',{r:r[1]||'10–15',t:t[1],p,an:'legcurl',mf:['Váleček','Start']}),
+  ME('Roznožování','abduktory · stroj',{r:r[2]||'12–15',t:t[2],p,an:'abd',mf:['Start (šíře)']}),
+  ME('Snožování','adduktory · stroj',{r:r[3]||'12–15',t:t[3],p,an:'add',mf:['Start (šíře)']}),
+  ME('Pás','chůze · potom rollování',{kd:'cardio',r:o.min||'20–30',an:'walk',mf:['Rychlost km/h','Sklon %']})],note,opt)};
+ const up=(dt,o,note,opt)=>{o=o||{};const t=o.t||[],r=o.r||[],p=o.p;return D(dt,'Upper · vršek',[
   ME('Rozcvička','rollování · rozhýbání s gumou, hlavně trapézy',{kd:'chk'}),
-  ME('Chest press','stroj · tlaky na hrudník',{r:'10–15',an:'chestpress',mf:['Sedák','Rukojeti']}),
-  ME('Chest supported row','přítahy s oporou hrudníku',{r:'10–15',an:'csrow',mf:['Sedák','Opěrka hrudi']}),
-  ME('Lat pulldown','stahování kladky k hrudníku',{r:'10–15',an:'pulldown',mf:['Opěrka stehen']}),
-  ME('Face pulls','kladka · lano k obličeji',{r:'12–15',an:'facepull',mf:['Výška kladky']}),
-  ME('Shoulder press','stroj · tlaky nad hlavu',{r:'10–15',an:'shoulder',mf:['Sedák']}),
-  ME('Pás','chůze · potom rollování',{kd:'cardio',r:'20–30',an:'walk',mf:['Rychlost km/h','Sklon %']})])])})}
+  ME('Chest press','stroj · tlaky na hrudník',{r:r[0]||'10–15',t:t[0],p,an:'chestpress',mf:['Sedák','Rukojeti']}),
+  ME('Chest supported row','přítahy s oporou hrudníku',{r:r[1]||'10–15',t:t[1],p,an:'csrow',mf:['Sedák','Opěrka hrudi']}),
+  ME('Lat pulldown','stahování kladky k hrudníku',{r:r[2]||'10–15',t:t[2],p,an:'pulldown',mf:['Opěrka stehen']}),
+  ME('Face pulls','kladka · lano k obličeji',{r:r[3]||'12–15',t:t[3],p,an:'facepull',mf:['Výška kladky']}),
+  ME('Shoulder press','stroj · tlaky nad hlavu',{r:r[4]||'10–15',t:t[4],p,an:'shoulder',mf:['Sedák']}),
+  ME('Pás','chůze · potom rollování',{kd:'cardio',r:o.min||'20–30',an:'walk',mf:['Rychlost km/h','Sklon %']})],note,opt)};
+ return[
+ W('w1','Týden 1','2026-11-30','2026-12-06','První týden s aplikací: u každého cviku najdi váhu, se kterou dáš 10–15 opakování do selhání, a zapiš ji.',[low('2026-12-01'),up('2026-12-04')]),
+ W('w2','Týden 2','2026-12-07','2026-12-13','',[low('2026-12-08'),up('2026-12-11')]),
+ W('w3','Týden 3','2026-12-14','2026-12-20','Rýma – pauza do 28. 12.',[
+  low('2026-12-15',null,'VYNECHÁNO – nemoc · nedohání se',{skip:true}),
+  up('2026-12-18',null,'VYNECHÁNO – nemoc · nedohání se',{skip:true})]),
+ W('w4','Týden 4 · návrat','2026-12-28','2027-01-03','Ne do selhání! Rezerva 2 = skonči, když bys dala ještě 2 opakování. Váhu nepřidávej, ani když to jde lehce.',[
+  low('2026-12-29',{p:'RIR 2',min:'20',t:['60/70','25/25','50/60','35/35'],r:['10–12','10–12','12','10–12']},'Po nemoci lehčeji: v každé sérii nech 2 opakování v rezervě. Točí se hlava nebo se moc zadýcháváš → skonči dřív.'),
+  up('2026-12-30',{p:'RIR 2',min:'20',t:['20/20','45/45','30/30','15/15','10/10'],r:['10–12','10','10–12','12','8']},'Po nemoci lehčeji: v každé sérii nech 2 opakování v rezervě. Váhy jsou schválně menší než minule.')]),
+ W('w5','Týden 5','2027-01-04','2027-01-10','Zase naplno, do selhání. Drž se vah v plánu, „Minule“ je z lehčího týdne.',[
+  low('2027-01-05',{t:['70/75','25/25','60/60','35/35']}),
+  up('2027-01-08',{t:['25/20','50/50','35/35','17,5/17,5','10/10']})]),
+ W('w6','Týden 6','2027-01-11','2027-01-17','Do selhání. Váhu vyber podle „Minule“, návod je u každého dne.',[
+  low('2027-01-12',null,'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.'),
+  up('2027-01-15',null,'Minule obě série na horní hranici → přidej nejmenší krok váhy. Jinak stejná váha a víc opakování.')])]})()}
 };
 
 /* ---------- utility ---------- */
@@ -1542,7 +1558,7 @@ const isCardio=e=>e.kd==='cardio'||/^(run|roller)$/i.test(e.n);
 const noRpe=e=>SIMPLE()||/^roller$/i.test(e.n);
 function tok(str,i){if(!str)return'';const p=str.split('/');if(p.length>1&&p.every(x=>/^\s*\d/.test(x)))return p[Math.min(i,p.length-1)].trim();return str}
 function rpeInfo(s){s=(s||'').trim();if(!s)return{lab:'',full:'',n:null};
- const m=s.match(/^RIR\s*(\d+(?:[.,]\d)?)/i);if(m){const r=num(m[1]);return{lab:'RIR '+fmt(r),full:'RIR '+fmt(r)+' (≈ RPE '+fmt(10-r)+')',n:10-r}}
+ const m=s.match(/^RIR\s*(\d+(?:[.,]\d)?)/i);if(m){const r=num(m[1]);return{lab:(SIMPLE()?'rezerva ':'RIR ')+fmt(r),full:'RIR '+fmt(r)+' (≈ RPE '+fmt(10-r)+')',n:10-r}}
  if(/tech/i.test(s))return{lab:'tech. sel.',full:'do technického selhání',n:10};
  if(/sel/i.test(s))return{lab:'selhání',full:'do selhání (RPE 10)',n:10};
  return{lab:'@'+s.replace('.',','),full:'RPE '+s.replace('.',','),n:num(s)}}
@@ -1685,7 +1701,7 @@ function exEdit(e){const x=L.ex[e.id]||{};let rows='';for(let i=0;i<setsN(e);i++
  ${cnote(e.note)}<div class="meta" id="exm-${e.id}">${exMeta(e)}</div>${setHead(e)}${rows}${machFields(e)}
  <textarea class="nt" data-e="${e.id}" placeholder="Poznámka – pocit, technika…">${esc(x.note||'')}</textarea>${painList(e,true)}</div>`}
 function exFocus(e,i,n){const x=L.ex[e.id]||{},ri=rpeInfo(e.p);let rows='';for(let j=0;j<setsN(e);j++)rows+=setRow(e,j);
- const tags=[e.s+(e.s<5?' série':' sérií'),e.r?e.r.replace('/leg',' / nohu')+(unitOf(e)==='opak.'?' opak.':''):'',SIMPLE()?(ri.lab?'do selhání':''):ri.full,e.t?'~ '+e.t:''].filter(Boolean);
+ const tags=[e.s+(e.s<5?' série':' sérií'),e.r?e.r.replace('/leg',' / nohu')+(unitOf(e)==='opak.'?' opak.':''):'',SIMPLE()?(ri.n===10?'do selhání':ri.lab):ri.full,e.t?'~ '+e.t:''].filter(Boolean);
  return`<section class="page${x.skip?' skip':''}" id="fp-${e.id}"><div class="hero ${COL[i%3]}" style="margin-top:6px"><div class="top"><span class="pill">${i+1} / ${n}${x.skip?' · přeskočeno':''}</span><button class="arr" data-act="exmenu" data-e="${e.id}" aria-label="Možnosti">${ic('more',18)}</button></div>
  <div class="big2">${dispName(e)}</div>${vTxt(e)?`<div class="mut sm">${esc(vTxt(e))}</div>`:''}
  <div class="tags">${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>${cnote(e.note)}<div class="meta" id="exm-${e.id}">${exMeta(e)}</div></div>
